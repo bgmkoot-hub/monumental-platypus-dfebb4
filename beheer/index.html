@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Beheer — Durfboot</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/styles.css"><script type="module" src="/beheer/beheer.js"></script>
+</head>
+<body><a class="skip-link" href="#main">Direct naar de inhoud</a>
+<header class="site-header"><a class="wordmark" href="/" aria-label="Durfboot, startpagina"><span>DURF</span><span>BOOT</span></a><nav class="link-row" aria-label="Hoofdnavigatie"><a href="/#logboek">Logboek</a><a href="/beeldbank/">Beeldbank</a></nav></header>
+<main id="main">
+  <div class="page-title"><div class="wrap"><p class="eyebrow">Durfboot · Logboek en beeldbank</p><h1>Beheer</h1></div></div>
+  <section class="section"><div class="wrap">
+    <noscript><p>Schakel JavaScript in om het beheer te gebruiken.</p></noscript>
+    <p id="auth-status" role="status"></p>
+    <form id="login" class="login-panel" hidden>
+      <h2>Inloggen</h2><p>Alleen de beheerder logt in. Logboek en beeldbank zijn openbaar.</p>
+      <label class="form-field">E-mailadres <input name="email" type="email" autocomplete="username" required></label>
+      <label class="form-field">Wachtwoord <input name="password" type="password" autocomplete="current-password" required></label>
+      <div class="link-row"><button class="button" type="submit">Inloggen</button><button class="button button--outline" type="button" id="activate">Beheeraccount activeren</button><button class="text-button" type="button" id="recover">Wachtwoord vergeten</button></div>
+    </form>
+    <form id="reset" class="login-panel" hidden><h2>Nieuw wachtwoord</h2><label class="form-field">Nieuw wachtwoord <input name="password" type="password" autocomplete="new-password" minlength="8" required></label><button class="button">Wachtwoord opslaan</button></form>
+    <div id="workspace" hidden>
+      <div class="link-row manage-actions"><a href="https://chatgpt.com/images/" target="_blank" rel="noopener noreferrer">ChatGPT Images <span class="sr-only">(nieuw tabblad)</span>↗</a><button type="button" id="logout" class="button button--outline">Uitloggen</button></div>
+      <div class="manage-layout">
+        <aside class="manage-list"><h2>Items</h2><button type="button" id="new-entry" class="button button--outline">Nieuw item</button><ul id="saved-entries"></ul></aside>
+        <form id="editor" class="editor">
+          <h2 id="editor-title" tabindex="-1">Nieuw item</h2>
+          <div class="form-row"><label class="form-field">Type <select name="kind"><option value="beeldbank">Beeldbank</option><option value="logboek">Logboek</option></select></label><label class="form-field">Datum <input name="date" type="date" required></label></div>
+          <label class="form-field" id="category-field" hidden>Rubriek <select name="category"></select></label>
+          <label class="form-field">Titel <input name="title" maxlength="160" required></label>
+          <label class="form-field">Toelichting <textarea name="description" rows="6" maxlength="12000"></textarea></label>
+          <label class="form-field">Bronlink <input name="source" type="url" maxlength="2048" placeholder="https://"></label>
+          <label class="form-field">Labels <input name="tags" maxlength="400" aria-describedby="tag-help"><small id="tag-help">Scheid labels met komma’s.</small></label>
+          <label class="form-field">Persoonlijke notities <textarea name="notes" rows="3" maxlength="6000"></textarea><small>Alleen zichtbaar in beheer.</small></label>
+          <fieldset><legend>Foto’s</legend><div id="existing-photos" class="existing-photos"></div><div class="drop-zone" id="drop-zone" tabindex="0" aria-describedby="upload-help"><label for="photos">Kies foto’s</label><input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple><small id="upload-help">Of sleep foto’s hierheen. Plakken kan met Ctrl+V of ⌘V als dit vak focus heeft. JPG, PNG of WebP; maximaal zes foto’s per item en 3 MB aan nieuwe foto’s per keer.</small></div><div id="queued-photos"></div></fieldset>
+          <label class="check-field"><input type="checkbox" name="visible"> Openbaar tonen</label>
+          <label class="check-field" id="gallery-field" hidden><input type="checkbox" name="inGallery"> Dit logboekbericht ook in de beeldbank tonen</label>
+          <p id="edit-status" role="status"></p>
+          <div class="link-row"><button class="button" type="submit">Opslaan</button><button type="button" class="button button--outline" id="delete-entry" hidden>Verwijderen…</button></div>
+        </form>
+      </div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap footer-layout"><a href="/">Terug naar Durfboot</a><a href="https://timedesk.info">TIMEDESK ↗</a></div></footer>
+</body>
+</html>

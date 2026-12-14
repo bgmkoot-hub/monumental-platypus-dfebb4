@@ -1,4 +1,7 @@
 document.documentElement.classList.add('js');
+if (location.pathname === '/' && /(?:^#|&)(?:confirmation_token|recovery_token|invite_token)=/.test(location.hash)) {
+  location.replace(`/beheer/${location.hash}`);
+}
 const toggle = document.querySelector('.nav-toggle');
 const nav = document.querySelector('.main-nav');
 function closeMenu() {
